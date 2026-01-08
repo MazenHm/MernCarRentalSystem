@@ -24,6 +24,7 @@ import ClientSidebar from './client/components/ClientSidebar/ClientSidebar';
 // ===== SHARED (ONLY VARIABLES / RESET) =====
 import './styles/App.css';
 import Categories from './admin/pages/Categories';
+import WishlistPage from './client/pages/WishlistPage';
 
 function App() {
   const [collapsed, setCollapsed] = useState(false);
@@ -89,6 +90,14 @@ function App() {
             <ClientPrivateRoute>
               <ClientLayout>
                 <MyReservations />
+              </ClientLayout>
+            </ClientPrivateRoute>
+          } />
+          
+          <Route path="/client/wishlist" element={
+            <ClientPrivateRoute>
+              <ClientLayout>
+                <WishlistPage />
               </ClientLayout>
             </ClientPrivateRoute>
           } />

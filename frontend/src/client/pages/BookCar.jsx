@@ -273,7 +273,7 @@ const BookCar = () => {
                 </p>
               </div>
               <div className={styles.dailyRate}>
-                <span className={styles.rateAmount}>${vehicle.dailyRate}</span>
+                <span className={styles.rateAmount}>TND{vehicle.dailyRate}</span>
                 <span className={styles.ratePeriod}>/ day</span>
               </div>
             </div>
@@ -427,20 +427,20 @@ const BookCar = () => {
                 <div className={styles.priceBreakdown}>
                   <div className={styles.priceRow}>
                     <span>Daily Rate ({rentalDays} days)</span>
-                    <span>${vehicle.dailyRate} × {rentalDays}</span>
+                    <span>TND{vehicle.dailyRate} × {rentalDays}</span>
                   </div>
                   <div className={styles.priceRow}>
                     <span>Subtotal</span>
-                    <span>${calculatedPrice.toFixed(2)}</span>
+                    <span>TND{calculatedPrice.toFixed(2)}</span>
                   </div>
                   <div className={styles.priceRow}>
                     <span>Tax (10%)</span>
-                    <span>${(calculatedPrice * 0.1).toFixed(2)}</span>
+                    <span>TND{(calculatedPrice * 0.1).toFixed(2)}</span>
                   </div>
                   <div className={styles.priceTotal}>
                     <span>Total Amount</span>
                     <span className={styles.totalAmount}>
-                      ${(calculatedPrice * 1.1).toFixed(2)}
+                      TND{(calculatedPrice * 1.1).toFixed(2)}
                     </span>
                   </div>
                 </div>

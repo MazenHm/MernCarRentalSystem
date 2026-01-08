@@ -271,7 +271,7 @@ const Reservations = () => {
         <div className="revenue-info">
           <div>
             <span className="revenue-label">Total Revenue</span>
-            <h3>${stats.revenue.toLocaleString()}</h3>
+            <h3>TND{stats.revenue.toLocaleString()}</h3>
           </div>
           <span className="revenue-trend">
             <i className="fas fa-arrow-up"></i> 12% from last month

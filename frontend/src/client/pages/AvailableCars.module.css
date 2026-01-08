@@ -273,6 +273,40 @@
   color: #1E1B1C;
 }
 
+/* ❤️ WISHLIST HEART BUTTON */
+.wishlistBtn {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  width: 42px;
+  height: 42px;
+  background: rgba(255, 255, 255, 0.95);
+  border: none;
+  border-radius: 50%;
+  z-index: 15;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+  transition: 0.2s ease;
+}
+
+.wishlistBtn:hover {
+  transform: scale(1.1);
+}
+
+.wishlistBtn i {
+  color: #777;
+  font-size: 20px;
+  transition: color 0.2s ease;
+}
+
+.activeHeart {
+  color: #e63946 !important; /* red when in wishlist */
+}
+
+
 .resultsCount i {
   color: #3a86ff;
 }

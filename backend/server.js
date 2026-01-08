@@ -18,6 +18,7 @@ app.use("/api/auth", require("./routes/authRoutes"));
 app.use("/api/vehicles", require("./routes/vehicleRoutes"));
 app.use("/api/categories", require("./routes/categoryRoutes"));
 app.use("/api/reservations", require("./routes/reservationRoutes"));
+app.use("/api/wishlist", require("./routes/wishlistRoutes"));
 
 app.get("/", (req, res) => {
   res.send("Car Rental System Backend Running");

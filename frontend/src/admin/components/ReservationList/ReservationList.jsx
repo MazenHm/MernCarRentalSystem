@@ -167,7 +167,7 @@ const ReservationList = ({ reservations, onEdit, onDelete, onStatusChange }) => 
                 <div className="reservation-meta">
                   <div className="meta-item">
                     <span className="meta-label">Amount:</span>
-                    <span className="meta-value amount">${reservation.totalAmount.toFixed(2)}</span>
+                    <span className="meta-value amount">TND{reservation.totalAmount.toFixed(2)}</span>
                   </div>
                   <div className="meta-item">
                     <span className="meta-label">Status:</span>

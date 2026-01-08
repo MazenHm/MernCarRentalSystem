@@ -11,7 +11,11 @@ const ClientSidebar = ({ collapsed, onToggle }) => {
     { id: 1, icon: "fa-home", label: "Dashboard", path: "/client/dashboard" },
     { id: 2, icon: "fa-car", label: "Available Cars", path: "/client/cars" },
     { id: 3, icon: "fa-calendar-check", label: "My Bookings", path: "/client/reservations" },
-    { id: 4, icon: "fa-user", label: "My Profile", path: "/client/profile" }
+
+    // ✅ NEW WISHLIST ITEM
+    { id: 4, icon: "fa-heart", label: "My Wishlist", path: "/client/wishlist" },
+
+    { id: 5, icon: "fa-user", label: "My Profile", path: "/client/profile" }
   ];
 
   const handleLogout = () => {
@@ -50,7 +54,7 @@ const ClientSidebar = ({ collapsed, onToggle }) => {
         </button>
       </div>
 
-      {/* NAV */}
+      {/* NAVIGATION MENU */}
       <nav className={styles.nav}>
         <ul className={styles.menu}>
           {menuItems.map(item => (
@@ -74,11 +78,13 @@ const ClientSidebar = ({ collapsed, onToggle }) => {
       {/* FOOTER */}
       <div className={styles.footer}>
         <div className={styles.userProfile}>
-          <div className={styles.userAvatar}>{getUserInitials()}</div>
+          <div className={styles.userAvatar}>
+            {getUserInitials()}
+          </div>
 
           {!collapsed && (
             <div className={styles.userInfo}>
-              <span className={styles.userName}>{user?.name || 'Client'}</span>
+              <span className={styles.userName}>{user?.name || "Client"}</span>
               <span className={styles.userRole}>Client</span>
             </div>
           )}

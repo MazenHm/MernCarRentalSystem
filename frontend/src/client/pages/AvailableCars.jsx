@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { useAuth } from '../../admin/context/AuthContext';
 import { vehicleAPI } from '../../services/api';
+import { wishlistAPI } from '../../services/wishlistAPI';
 import { mapVehicleFromBackend } from '../../utils/vehicleMapper';
 import styles from './AvailableCars.module.css';
 
@@ -9,6 +10,7 @@ const AvailableCars = () => {
   const { user } = useAuth();
   const [cars, setCars] = useState([]);
   const [filteredCars, setFilteredCars] = useState([]);
+  const [wishlist, setWishlist] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
 
@@ -38,7 +40,32 @@ const AvailableCars = () => {
 
   useEffect(() => {
     fetchCars();
+    loadWishlist();
   }, []);
+
+  const loadWishlist = async () => {
+    try {
+      const response = await wishlistAPI.get();
+      const savedIds = response.data.map(v => v._id);
+      setWishlist(savedIds);
+    } catch (error) {
+      console.error("Wishlist loading failed:", error);
+    }
+  };
+
+  const toggleWishlist = async (vehicleId) => {
+    try {
+      if (wishlist.includes(vehicleId)) {
+        await wishlistAPI.remove(vehicleId);
+        setWishlist(wishlist.filter(id => id !== vehicleId));
+      } else {
+        await wishlistAPI.add(vehicleId);
+        setWishlist([...wishlist, vehicleId]);
+      }
+    } catch (err) {
+      console.error("Wishlist toggle error:", err);
+    }
+  };
 
   const fetchCars = async () => {
     try {
@@ -156,7 +183,7 @@ const AvailableCars = () => {
   };
 
   const resetFilters = () => {
-    const resetFilters = {
+    const reset = {
       category: 'all',
       brand: 'all',
       color: 'all',
@@ -168,8 +195,8 @@ const AvailableCars = () => {
       searchQuery: '',
       sortBy: 'price-low'
     };
-    setFilters(resetFilters);
-    applyFilters(cars, resetFilters);
+    setFilters(reset);
+    applyFilters(cars, reset);
   };
 
   const indexOfLastCar = currentPage * carsPerPage;
@@ -230,7 +257,7 @@ const AvailableCars = () => {
 
   return (
     <div className={styles.availableCars}>
-      {/* HERO HEADER */}
+      {/* HERO SECTION */}
       <div className={styles.heroSection}>
         <div className={styles.heroContent}>
           <h1>Find Your Perfect Ride</h1>
@@ -411,6 +438,19 @@ const AvailableCars = () => {
               <div className={styles.vehiclesGrid}>
                 {currentCars.map(car => (
                   <div key={car.id} className={styles.vehicleCard}>
+
+                    {/* ❤️ Wishlist Heart */}
+                    <button
+                      className={styles.wishlistBtn}
+                      onClick={() => toggleWishlist(car.id)}
+                    >
+                      <i
+                        className={`fas fa-heart ${
+                          wishlist.includes(car.id) ? styles.activeHeart : ""
+                        }`}
+                      ></i>
+                    </button>
+
                     <div
                       className={styles.statusBadge}
                       style={{ backgroundColor: getStatusColor(car.status) }}
